@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "go-gin-gorm-boilerplate-docs",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

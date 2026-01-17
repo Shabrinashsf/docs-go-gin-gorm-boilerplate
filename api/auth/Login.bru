@@ -1,0 +1,70 @@
+meta {
+  name: Login
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{BASE_URL}}/auth/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "shabrinaamalia860@gmail.com",
+    "password": "New0Most0secure"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Success
+  
+  request: {
+    url: {{BASE_URL}}/auth/login
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "email": "shabrinaamalia860@gmail.com",
+        "password": "New0Most0secure"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      access-control-allow-credentials: true
+      access-control-allow-headers: Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With
+      access-control-allow-methods: POST, HEAD, PATCH, OPTIONS, GET, PUT, DELETE
+      access-control-allow-origin: *
+      content-type: application/json; charset=utf-8
+      date: Sat, 17 Jan 2026 14:15:08 GMT
+      content-length: 326
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "status": true,
+          "message": "berhasil melakukan login user",
+          "data": {
+            "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiYmNiZDUyZDgtOTE1Zi00OGQzLThiMzItZTQyZmI4MjM1MzdlIiwicm9sZSI6InVzZXIiLCJpc3MiOiJUZW1wbGF0ZSIsImV4cCI6MTc2ODY2NjUwOCwiaWF0IjoxNzY4NjU5MzA4fQ.7tvqLuhLiaD6R4ZWlf-2wAFOlR0fGKyY6eE3-MU-vsw",
+            "role": "user"
+          }
+        }
+      '''
+    }
+  }
+}

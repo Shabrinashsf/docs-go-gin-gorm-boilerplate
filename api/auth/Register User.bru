@@ -1,0 +1,81 @@
+meta {
+  name: Register User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/auth
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Shabrina Amalia Safaana",
+    "email": "shabrinaamalia860@gmail.com",
+    "password": "Most0secure",
+    "instansi": "ITS",
+    "no_telp" : "089776566445"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Success
+  
+  request: {
+    url: {{BASE_URL}}/auth
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "name": "Shabrina Amalia Safaana",
+        "email": "shabrinaamalia860@gmail.com",
+        "password": "Most0secure",
+        "instansi": "ITS",
+        "no_telp" : "089776566445"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      access-control-allow-credentials: true
+      access-control-allow-headers: Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With
+      access-control-allow-methods: POST, HEAD, PATCH, OPTIONS, GET, PUT, DELETE
+      access-control-allow-origin: *
+      content-type: application/json; charset=utf-8
+      date: Sat, 17 Jan 2026 13:53:15 GMT
+      content-length: 262
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "status": true,
+          "message": "berhasil melakukan registrasi user",
+          "data": {
+            "id": "1e4431a7-88cc-40a8-a83f-499370489a60",
+            "name": "Shabrina Amalia Safaana",
+            "email": "shabrinaamalia860@gmail.com",
+            "instansi": "ITS",
+            "no_telp": "089776566445",
+            "role": "user",
+            "is_verified": false
+          }
+        }
+      '''
+    }
+  }
+}

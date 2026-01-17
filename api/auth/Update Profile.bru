@@ -1,0 +1,81 @@
+meta {
+  name: Update Profile
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{BASE_URL}}/auth/update
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiYmNiZDUyZDgtOTE1Zi00OGQzLThiMzItZTQyZmI4MjM1MzdlIiwicm9sZSI6InVzZXIiLCJpc3MiOiJUZW1wbGF0ZSIsImV4cCI6MTc2ODY2NjUwOCwiaWF0IjoxNzY4NjU5MzA4fQ.7tvqLuhLiaD6R4ZWlf-2wAFOlR0fGKyY6eE3-MU-vsw
+}
+
+body:json {
+  {
+    "name": "Shabrina Safaana",
+    "instansi": "",
+    "no_telp": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Success
+  
+  request: {
+    url: {{BASE_URL}}/auth/update
+    method: PATCH
+    mode: json
+    body:json: {
+      {
+        "name": "Shabrina Safaana",
+        "instansi": "",
+        "no_telp": ""
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      access-control-allow-credentials: true
+      access-control-allow-headers: Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With
+      access-control-allow-methods: POST, HEAD, PATCH, OPTIONS, GET, PUT, DELETE
+      access-control-allow-origin: *
+      content-type: application/json; charset=utf-8
+      date: Sat, 17 Jan 2026 14:33:13 GMT
+      content-length: 247
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "status": true,
+          "message": "berhasil memperbarui data user",
+          "data": {
+            "id": "bcbd52d8-915f-48d3-8b32-e42fb823537e",
+            "name": "Shabrina Safaana",
+            "email": "shabrinaamalia860@gmail.com",
+            "instansi": "ITS",
+            "no_telp": "089776566445",
+            "role": "",
+            "is_verified": false
+          }
+        }
+      '''
+    }
+  }
+}

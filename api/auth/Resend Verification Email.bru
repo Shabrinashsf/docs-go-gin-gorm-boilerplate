@@ -1,0 +1,64 @@
+meta {
+  name: Resend Verification Email
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/auth/send-verification-email
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "shabrinaamalia860@gmail.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Success
+  
+  request: {
+    url: {{BASE_URL}}/auth/send-verification-email
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "email": "shabrinaamalia860@gmail.com"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      access-control-allow-credentials: true
+      access-control-allow-headers: Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With
+      access-control-allow-methods: POST, HEAD, PATCH, OPTIONS, GET, PUT, DELETE
+      access-control-allow-origin: *
+      content-type: application/json; charset=utf-8
+      date: Sat, 17 Jan 2026 14:09:08 GMT
+      content-length: 62
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "status": true,
+          "message": "berhasil mengirim email verifikasi"
+        }
+      '''
+    }
+  }
+}

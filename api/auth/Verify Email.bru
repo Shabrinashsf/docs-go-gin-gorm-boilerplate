@@ -1,0 +1,64 @@
+meta {
+  name: Verify Email
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{BASE_URL}}/auth/verify-email?token=909ddbfb294b06ec9b2fd16f55b1b41a4e04f1b264681485e2ab9d76940ce0c85ed161f913328c45027fb4dfa7f4c773bd7cac85acb0bfda9341da9cf31d72e1f493090c4f21348a7322c3
+  body: none
+  auth: inherit
+}
+
+params:query {
+  token: 909ddbfb294b06ec9b2fd16f55b1b41a4e04f1b264681485e2ab9d76940ce0c85ed161f913328c45027fb4dfa7f4c773bd7cac85acb0bfda9341da9cf31d72e1f493090c4f21348a7322c3
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Success
+  
+  request: {
+    url: {{BASE_URL}}/auth/verify-email?token=909ddbfb294b06ec9b2fd16f55b1b41a4e04f1b264681485e2ab9d76940ce0c85ed161f913328c45027fb4dfa7f4c773bd7cac85acb0bfda9341da9cf31d72e1f493090c4f21348a7322c3
+    method: GET
+    mode: none
+    params:query: {
+      token: 909ddbfb294b06ec9b2fd16f55b1b41a4e04f1b264681485e2ab9d76940ce0c85ed161f913328c45027fb4dfa7f4c773bd7cac85acb0bfda9341da9cf31d72e1f493090c4f21348a7322c3
+    }
+  }
+  
+  response: {
+    headers: {
+      access-control-allow-credentials: true
+      access-control-allow-headers: Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With
+      access-control-allow-methods: POST, HEAD, PATCH, OPTIONS, GET, PUT, DELETE
+      access-control-allow-origin: *
+      content-type: application/json; charset=utf-8
+      date: Sat, 17 Jan 2026 14:07:42 GMT
+      content-length: 122
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "status": true,
+          "message": "berhasil memverifikasi email",
+          "data": {
+            "email": "shabrinaamalia860@gmail.com",
+            "is_verified": true
+          }
+        }
+      '''
+    }
+  }
+}
